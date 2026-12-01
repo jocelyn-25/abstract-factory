@@ -1,0 +1,71 @@
+@startuml clases-portal
+' Caso de uso 1 (Portal por rol) - Patrón Abstract Factory
+title Abstract Factory - Portal según el rol
+
+interface FabricaPortal {
+  +crearMenu(): MenuPrincipal
+  +crearPanel(): PanelInicio
+  +crearPolitica(): PoliticaAcceso
+}
+interface MenuPrincipal {
+  +obtenerRol(): String
+  +obtenerOpciones(): List<String>
+}
+interface PanelInicio {
+  +obtenerRol(): String
+  +renderizar(nombreUsuario: String): String
+}
+interface PoliticaAcceso {
+  +obtenerRol(): String
+  +puedeAcceder(modulo: String): boolean
+}
+class PortalUniversitario {
+  -menu: MenuPrincipal
+  -panel: PanelInicio
+  -politica: PoliticaAcceso
+  +iniciarSesion(nombreUsuario: String): String
+  +intentarAcceder(modulo: String): String
+}
+class SelectorDePortal {
+  +{static} obtenerFabrica(rol: RolUsuario): FabricaPortal
+}
+class FabricaPortalEstudiante
+class MenuEstudiante
+class PanelEstudiante
+class PoliticaAccesoEstudiante
+class FabricaPortalDocente
+class MenuDocente
+class PanelDocente
+class PoliticaAccesoDocente
+class FabricaPortalAdministrativo
+class MenuAdministrativo
+class PanelAdministrativo
+class PoliticaAccesoAdministrativo
+
+FabricaPortal <|.. FabricaPortalEstudiante
+MenuPrincipal <|.. MenuEstudiante
+PanelInicio <|.. PanelEstudiante
+PoliticaAcceso <|.. PoliticaAccesoEstudiante
+FabricaPortalEstudiante ..> MenuEstudiante : <<crea>>
+FabricaPortalEstudiante ..> PanelEstudiante : <<crea>>
+FabricaPortalEstudiante ..> PoliticaAccesoEstudiante : <<crea>>
+FabricaPortal <|.. FabricaPortalDocente
+MenuPrincipal <|.. MenuDocente
+PanelInicio <|.. PanelDocente
+PoliticaAcceso <|.. PoliticaAccesoDocente
+FabricaPortalDocente ..> MenuDocente : <<crea>>
+FabricaPortalDocente ..> PanelDocente : <<crea>>
+FabricaPortalDocente ..> PoliticaAccesoDocente : <<crea>>
+FabricaPortal <|.. FabricaPortalAdministrativo
+MenuPrincipal <|.. MenuAdministrativo
+PanelInicio <|.. PanelAdministrativo
+PoliticaAcceso <|.. PoliticaAccesoAdministrativo
+FabricaPortalAdministrativo ..> MenuAdministrativo : <<crea>>
+FabricaPortalAdministrativo ..> PanelAdministrativo : <<crea>>
+FabricaPortalAdministrativo ..> PoliticaAccesoAdministrativo : <<crea>>
+PortalUniversitario ..> FabricaPortal : usa
+PortalUniversitario ..> MenuPrincipal
+PortalUniversitario ..> PanelInicio
+PortalUniversitario ..> PoliticaAcceso
+SelectorDePortal ..> FabricaPortal : elige
+@enduml

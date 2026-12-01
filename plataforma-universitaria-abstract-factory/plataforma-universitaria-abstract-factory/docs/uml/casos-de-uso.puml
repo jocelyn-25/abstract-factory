@@ -1,0 +1,29 @@
+@startuml casos-de-uso
+title Casos de uso - Plataforma Universitaria (Abstract Factory)
+left to right direction
+actor Estudiante
+actor Docente
+actor "Personal administrativo" as Admin
+
+rectangle "Plataforma Universitaria" {
+  usecase "Iniciar sesión en el portal" as CU1
+  usecase "Ver menú y panel del rol" as CU1a
+  usecase "Entrar a un módulo según permisos" as CU1b
+  usecase "Impartir una clase" as CU2
+  usecase "Registrar asistencia" as CU2c
+  usecase "Aplicar evaluación" as CU2d
+  usecase "Modalidad presencial" as CU2a
+  usecase "Modalidad en línea" as CU2b
+}
+
+Estudiante --> CU1
+Docente --> CU1
+Admin --> CU1
+Docente --> CU2
+CU1 ..> CU1a : <<include>>
+CU1 ..> CU1b : <<include>>
+CU2 ..> CU2c : <<include>>
+CU2 ..> CU2d : <<include>>
+CU2a ..> CU2 : <<extend>>
+CU2b ..> CU2 : <<extend>>
+@enduml

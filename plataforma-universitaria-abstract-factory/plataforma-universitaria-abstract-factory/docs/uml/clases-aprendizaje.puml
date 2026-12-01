@@ -1,0 +1,58 @@
+@startuml clases-aprendizaje
+' Caso de uso 2 (Entorno de aprendizaje) - Patrón Abstract Factory
+title Abstract Factory - Entorno de aprendizaje (presencial / en línea)
+
+interface FabricaEntornoAprendizaje {
+  +crearSala(): SalaDeClase
+  +crearEvaluacion(): Evaluacion
+  +crearControlAsistencia(): ControlAsistencia
+}
+interface SalaDeClase {
+  +obtenerModalidad(): String
+  +iniciarClase(materia: String): String
+}
+interface Evaluacion {
+  +obtenerModalidad(): String
+  +obtenerDuracionMinutos(): int
+  +aplicar(materia: String): String
+}
+interface ControlAsistencia {
+  +obtenerModalidad(): String
+  +registrar(estudiante: String): String
+}
+class ServicioDeClase {
+  -sala: SalaDeClase
+  -evaluacion: Evaluacion
+  -asistencia: ControlAsistencia
+  +impartirClase(materia: String, estudiantes: List<String>): List<String>
+}
+class FabricaEntornoPresencial
+class FabricaEntornoEnLinea
+class AulaFisica
+class AulaVirtual
+class ExamenEnPapel
+class ExamenEnLinea
+class AsistenciaPorLista
+class AsistenciaPorConexion
+
+FabricaEntornoAprendizaje <|.. FabricaEntornoPresencial
+FabricaEntornoAprendizaje <|.. FabricaEntornoEnLinea
+SalaDeClase <|.. AulaFisica
+SalaDeClase <|.. AulaVirtual
+Evaluacion <|.. ExamenEnPapel
+Evaluacion <|.. ExamenEnLinea
+ControlAsistencia <|.. AsistenciaPorLista
+ControlAsistencia <|.. AsistenciaPorConexion
+
+FabricaEntornoPresencial ..> AulaFisica : <<crea>>
+FabricaEntornoPresencial ..> ExamenEnPapel : <<crea>>
+FabricaEntornoPresencial ..> AsistenciaPorLista : <<crea>>
+FabricaEntornoEnLinea ..> AulaVirtual : <<crea>>
+FabricaEntornoEnLinea ..> ExamenEnLinea : <<crea>>
+FabricaEntornoEnLinea ..> AsistenciaPorConexion : <<crea>>
+
+ServicioDeClase ..> FabricaEntornoAprendizaje : usa
+ServicioDeClase ..> SalaDeClase
+ServicioDeClase ..> Evaluacion
+ServicioDeClase ..> ControlAsistencia
+@enduml

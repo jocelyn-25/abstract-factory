@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infografía: definición conceptual del patrón Abstract Factory. Proyecto: Plataforma Universitaria.
+     Archivo autocontenido, editable con cualquier editor SVG. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1735" viewBox="0 0 1200 1735" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+  <defs>
+    <marker id="flechaAbierta" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1,1 L10,6 L1,11" fill="none" stroke="#334155" stroke-width="1.6"/>
+    </marker>
+    <marker id="trianguloHueco" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M1,1 L12,7 L1,13 Z" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+    </marker>
+    <marker id="rombo" markerWidth="16" markerHeight="12" refX="1" refY="6" orient="auto">
+      <path d="M1,6 L8,1 L15,6 L8,11 Z" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="1735" fill="#f1f5f9"/>
+  <rect width="1200" height="170" fill="#134e4a"/>
+  <text x="600" y="75" text-anchor="middle" font-size="56" font-weight="bold" fill="#ffffff">ABSTRACT FACTORY</text>
+  <text x="600" y="115" text-anchor="middle" font-size="26" fill="#e0e7ff">Fábrica Abstracta · Patrón de diseño creacional (GoF)</text>
+  <text x="600" y="148" text-anchor="middle" font-size="17" fill="#c7d2fe">Aplicado a una Plataforma Universitaria · Java</text>
+  <rect x="40" y="195" width="1120" height="140" rx="14" fill="#ffffff" stroke="#134e4a" stroke-width="2"/>
+  <text x="70" y="233" font-size="22" font-weight="bold" fill="#134e4a">¿QUÉ ES?</text>
+  <text x="70" y="268" font-size="19" fill="#0f172a">Proporciona una interfaz para crear FAMILIAS de objetos relacionados sin</text>
+  <text x="70" y="296" font-size="19" fill="#0f172a">especificar sus clases concretas. Garantiza que los productos que se usan</text>
+  <text x="70" y="324" font-size="19" fill="#0f172a">juntos sean siempre compatibles entre sí.</text>
+  <rect x="40" y="360" width="545" height="200" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="65" y="396" font-size="22" font-weight="bold" fill="#b91c1c">PROBLEMA</text>
+  <text x="65" y="430" font-size="17" fill="#0f172a">Varios productos deben usarse juntos. Si el cliente</text>
+  <text x="65" y="456" font-size="17" fill="#0f172a">los crea uno a uno con «new», puede mezclar</text>
+  <text x="65" y="482" font-size="17" fill="#0f172a">productos de familias distintas y queda acoplado</text>
+  <text x="65" y="508" font-size="17" fill="#0f172a">a las clases concretas.</text>
+  <text x="65" y="540" font-size="15" font-style="italic" fill="#7f1d1d">Ej.: aula física + examen en línea (incompatibles).</text>
+  <rect x="615" y="360" width="545" height="200" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="640" y="396" font-size="22" font-weight="bold" fill="#15803d">SOLUCIÓN</text>
+  <text x="640" y="430" font-size="17" fill="#0f172a">Una fábrica abstracta declara un método de creación</text>
+  <text x="640" y="456" font-size="17" fill="#0f172a">por cada tipo de producto. Cada fábrica concreta crea</text>
+  <text x="640" y="482" font-size="17" fill="#0f172a">TODA una familia. El cliente solo conoce las</text>
+  <text x="640" y="508" font-size="17" fill="#0f172a">interfaces: cambiar de familia = cambiar de fábrica.</text>
+  <text x="640" y="540" font-size="15" font-style="italic" fill="#14532d">La familia siempre es coherente.</text>
+  <text x="600" y="610" text-anchor="middle" font-size="26" font-weight="bold" fill="#134e4a">ESTRUCTURA</text>
+<rect x="40" y="635" width="400" height="120" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="240.0" y="657" text-anchor="middle" font-size="12" font-style="italic" fill="#6d28d9">«interfaz»  FÁBRICA ABSTRACTA</text>
+<text x="240.0" y="676" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">FabricaEntornoAprendizaje</text>
+<line x1="40" y1="682" x2="440" y2="682" stroke="#6d28d9"/>
+<text x="52" y="700" font-size="12" fill="#b45309" font-weight="bold">+ crearSala(): SalaDeClase</text>
+<text x="52" y="717" font-size="12" fill="#b45309" font-weight="bold">+ crearEvaluacion(): Evaluacion</text>
+<text x="52" y="734" font-size="12" fill="#b45309" font-weight="bold">+ crearControlAsistencia(): ControlAsistencia</text>
+<line x1="240" y1="755" x2="240" y2="785" stroke="#334155" stroke-width="1.6" marker-start="url(#trianguloHueco)"/>
+<line x1="140" y1="785" x2="340" y2="785" stroke="#334155" stroke-width="1.6" />
+<line x1="140" y1="785" x2="140" y2="810" stroke="#334155" stroke-width="1.6" />
+<line x1="340" y1="785" x2="340" y2="810" stroke="#334155" stroke-width="1.6" />
+<rect x="45" y="810" width="190" height="62" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="140.0" y="832" text-anchor="middle" font-size="12" font-style="italic" fill="#1d4ed8">FÁBRICA CONCRETA</text>
+<text x="140.0" y="846" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">FabricaEntornoPresencial</text>
+<rect x="245" y="810" width="190" height="62" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="340.0" y="832" text-anchor="middle" font-size="12" font-style="italic" fill="#c2410c">FÁBRICA CONCRETA</text>
+<text x="340.0" y="846" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">FabricaEntornoEnLinea</text>
+<line x1="440" y1="695" x2="500" y2="695" stroke="#334155" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#flechaAbierta)"/>
+<text x="470" y="685" text-anchor="middle" font-size="12" fill="#334155">«define»</text>
+<rect x="780" y="635" width="170" height="44" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="865.0" y="657" text-anchor="middle" font-size="12" font-style="italic" fill="#c2410c">FAMILIA</text>
+<text x="865.0" y="673" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">EN LÍNEA</text>
+<rect x="960" y="635" width="170" height="44" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="1045.0" y="657" text-anchor="middle" font-size="12" font-style="italic" fill="#1d4ed8">FAMILIA</text>
+<text x="1045.0" y="673" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">PRESENCIAL</text>
+<rect x="500" y="690" width="270" height="50" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+<text x="635.0" y="712" text-anchor="middle" font-size="12" font-style="italic" fill="#475569">PRODUCTO ABSTRACTO</text>
+<text x="635.0" y="727" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">SalaDeClase</text>
+<rect x="780" y="690" width="170" height="50" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="865.0" y="712" text-anchor="middle" font-size="12" font-style="italic" fill="#c2410c">PRODUCTO CONCRETO</text>
+<text x="865.0" y="726" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">AulaVirtual</text>
+<rect x="960" y="690" width="170" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="1045.0" y="712" text-anchor="middle" font-size="12" font-style="italic" fill="#1d4ed8">PRODUCTO CONCRETO</text>
+<text x="1045.0" y="726" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">AulaFisica</text>
+<line x1="770" y1="715" x2="780" y2="715" stroke="#334155" stroke-width="1.6" />
+<rect x="500" y="750" width="270" height="50" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+<text x="635.0" y="772" text-anchor="middle" font-size="12" font-style="italic" fill="#475569">PRODUCTO ABSTRACTO</text>
+<text x="635.0" y="787" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Evaluacion</text>
+<rect x="780" y="750" width="170" height="50" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="865.0" y="772" text-anchor="middle" font-size="12" font-style="italic" fill="#c2410c">PRODUCTO CONCRETO</text>
+<text x="865.0" y="786" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">ExamenEnLinea</text>
+<rect x="960" y="750" width="170" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="1045.0" y="772" text-anchor="middle" font-size="12" font-style="italic" fill="#1d4ed8">PRODUCTO CONCRETO</text>
+<text x="1045.0" y="786" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">ExamenEnPapel</text>
+<line x1="770" y1="775" x2="780" y2="775" stroke="#334155" stroke-width="1.6" />
+<rect x="500" y="810" width="270" height="50" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+<text x="635.0" y="832" text-anchor="middle" font-size="12" font-style="italic" fill="#475569">PRODUCTO ABSTRACTO</text>
+<text x="635.0" y="847" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ControlAsistencia</text>
+<rect x="780" y="810" width="170" height="50" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="865.0" y="832" text-anchor="middle" font-size="12" font-style="italic" fill="#c2410c">PRODUCTO CONCRETO</text>
+<text x="865.0" y="846" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">AsistenciaPorConexion</text>
+<rect x="960" y="810" width="170" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="1045.0" y="832" text-anchor="middle" font-size="12" font-style="italic" fill="#1d4ed8">PRODUCTO CONCRETO</text>
+<text x="1045.0" y="846" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">AsistenciaPorLista</text>
+<line x1="770" y1="835" x2="780" y2="835" stroke="#334155" stroke-width="1.6" />
+<path d="M340,872 L340,905 L865,905 L865,860" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#flechaAbierta)"/>
+<text x="600" y="897" text-anchor="middle" font-size="13" fill="#c2410c">«crea» toda la familia EN LÍNEA</text>
+<path d="M140,872 L140,930 L1045,930 L1045,860" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#flechaAbierta)"/>
+<text x="600" y="922" text-anchor="middle" font-size="13" fill="#1d4ed8">«crea» toda la familia PRESENCIAL</text>
+<text x="600" y="955" text-anchor="middle" font-size="13" fill="#475569">Cliente: new ServicioDeClase(fabrica) usa solo interfaces · Caso 1: 3 familias (roles) × 3 productos</text>
+<text x="600" y="975" text-anchor="middle" font-size="14" fill="#475569">Triángulo hueco = herencia · Punteada = «crea» · Columnas = familias · Filas = tipos de producto · Morado = fábrica abstracta</text>
+<rect x="40" y="1005" width="360" height="270" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<text x="65" y="1040" font-size="21" font-weight="bold" fill="#6d28d9">¿CUÁNDO USARLO?</text>
+<text x="65" y="1075" font-size="15" fill="#0f172a">• El sistema debe trabajar con varias</text>
+<text x="80" y="1096" font-size="15" fill="#0f172a">familias de productos.</text>
+<text x="65" y="1128" font-size="15" fill="#0f172a">• Los productos de una familia deben</text>
+<text x="80" y="1149" font-size="15" fill="#0f172a">usarse juntos.</text>
+<text x="65" y="1181" font-size="15" fill="#0f172a">• Se quieren ocultar las clases</text>
+<text x="80" y="1202" font-size="15" fill="#0f172a">concretas al cliente.</text>
+<rect x="420" y="1005" width="360" height="270" rx="14" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<text x="445" y="1040" font-size="21" font-weight="bold" fill="#15803d">VENTAJAS</text>
+<text x="445" y="1075" font-size="15" fill="#0f172a">✔ Compatibilidad garantizada dentro</text>
+<text x="460" y="1096" font-size="15" fill="#0f172a">de cada familia.</text>
+<text x="445" y="1128" font-size="15" fill="#0f172a">✔ Bajo acoplamiento: el cliente</text>
+<text x="460" y="1149" font-size="15" fill="#0f172a">solo usa interfaces.</text>
+<text x="445" y="1181" font-size="15" fill="#0f172a">✔ Cambiar de familia = cambiar</text>
+<text x="460" y="1202" font-size="15" fill="#0f172a">de fábrica.</text>
+<text x="445" y="1234" font-size="15" fill="#0f172a">✔ Abierto/cerrado para familias</text>
+<text x="460" y="1255" font-size="15" fill="#0f172a">nuevas.</text>
+<rect x="800" y="1005" width="360" height="270" rx="14" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+<text x="825" y="1040" font-size="21" font-weight="bold" fill="#b91c1c">DESVENTAJAS</text>
+<text x="825" y="1075" font-size="15" fill="#0f172a">✘ Muchas interfaces y clases</text>
+<text x="840" y="1096" font-size="15" fill="#0f172a">(familias × productos).</text>
+<text x="825" y="1128" font-size="15" fill="#0f172a">✘ Un nuevo TIPO de producto obliga</text>
+<text x="840" y="1149" font-size="15" fill="#0f172a">a cambiar todas las fábricas.</text>
+<text x="825" y="1181" font-size="15" fill="#0f172a">✘ Excesivo si solo hay una familia.</text>
+  <rect x="40" y="1300" width="1120" height="300" rx="14" fill="#0f172a"/>
+  <text x="65" y="1338" font-size="21" font-weight="bold" fill="#fbbf24">EJEMPLO EN JAVA · PLATAFORMA UNIVERSITARIA</text>
+  <g font-family="DejaVu Sans Mono, Courier New, monospace" font-size="15" fill="#e2e8f0" xml:space="preserve">
+    <text x="65" y="1375" fill="#7dd3fc">public interface FabricaEntornoAprendizaje {</text>
+    <text x="95" y="1400" fill="#e2e8f0">SalaDeClase crearSala();</text>
+    <text x="95" y="1425" fill="#e2e8f0">Evaluacion crearEvaluacion();</text>
+    <text x="95" y="1450" fill="#e2e8f0">ControlAsistencia crearControlAsistencia();</text>
+    <text x="65" y="1475" fill="#7dd3fc">}</text>
+    <text x="65" y="1500" fill="#e2e8f0"></text>
+    <text x="65" y="1525" fill="#fbbf24">FabricaEntornoAprendizaje fabrica = new FabricaEntornoEnLinea();</text>
+    <text x="730" y="1525" fill="#94a3b8">// elige la familia UNA vez</text>
+    <text x="65" y="1550" fill="#7dd3fc">ServicioDeClase servicio = new ServicioDeClase(fabrica);</text>
+    <text x="730" y="1550" fill="#94a3b8">// usa solo interfaces</text>
+    <text x="65" y="1575" fill="#e2e8f0">servicio.impartirClase("Patrones", estudiantes);</text>
+    <text x="730" y="1575" fill="#94a3b8">// sala, asistencia y examen EN LÍNEA</text>
+  </g>
+  <text x="600" y="1645" text-anchor="middle" font-size="15" fill="#334155">Casos de uso del proyecto: Portal según el rol (estudiante · docente · administrativo) y Entorno de aprendizaje (presencial · en línea)</text>
+  <text x="600" y="1675" text-anchor="middle" font-size="15" fill="#64748b">Referencia: Gamma, Helm, Johnson y Vlissides — «Design Patterns: Elements of Reusable Object-Oriented Software»</text>
+  <text x="600" y="1705" text-anchor="middle" font-size="14" fill="#94a3b8">Ver docs/patron-abstract-factory.md · docs/uml/diagramas-uml.md</text>
+</svg>

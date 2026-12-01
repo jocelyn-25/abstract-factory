@@ -1,0 +1,22 @@
+@startuml secuencia-portal
+title Secuencia - creación del portal del docente
+actor AplicacionDemo as Cliente
+participant SelectorDePortal as S
+participant FabricaPortalDocente as F
+participant PortalUniversitario as P
+
+Cliente -> S : obtenerFabrica(DOCENTE)
+S --> Cliente : FabricaPortalDocente
+Cliente -> P : new PortalUniversitario(fabrica)
+P -> F : crearMenu()
+F --> P : MenuDocente
+P -> F : crearPanel()
+F --> P : PanelDocente
+P -> F : crearPolitica()
+F --> P : PoliticaAccesoDocente
+P -> P : verificar que los 3 productos son del mismo rol
+Cliente -> P : iniciarSesion("Ana López")
+P --> Cliente : panel + menú del rol DOCENTE
+Cliente -> P : intentarAcceder("USUARIOS")
+P --> Cliente : Acceso DENEGADO
+@enduml
